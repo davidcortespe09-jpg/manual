@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Estructura de archivos · Manual amaSón</title>
+<link rel="stylesheet" href="../css/estilos.css"></head><body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera"><div class="barra">
+<a class="marca" href="index.html"><span class="logo">ama<b>S</b>ón</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav id="menu" class="menu" aria-label="Secciones"><ul><li><a href="index.html">Índice</a></li><li><a href='funcionamiento.html'>1. Funcionamiento general</a></li><li><a href='roles.html'>2. Roles y permisos</a></li><li><a href='modulos.html'>3. Módulos del ERP</a></li><li><a href='flujo.html'>4. Flujo del programa</a></li><li><a href='estructura.html' aria-current="page">5. Estructura de archivos</a></li><li><a href='base-datos.html'>6. Base de datos</a></li><li><a href='puesta-en-marcha.html'>7. Puesta en marcha</a></li><li><a href='acerca.html'>Acerca de</a></li></ul>
+<p class="idioma"><a href="../en/estructura.html" hreflang="en" lang="en">ES | <span>EN</span></a></p></nav></div></header>
+<main id="contenido"><h1>5. Estructura de archivos</h1>
+<p>El repositorio está organizado por aplicaciones. Esta es la estructura principal:</p>
+<pre tabindex='0'><code>amason/
+├── README.md
+├── .env.example      ← plantilla de configuración
+├── docs/             ← documentación
+├── src/
+│   ├── backend/
+│   │   ├── Amason.Api/
+│   │   ├── Amason.Application/
+│   │   ├── Amason.Domain/
+│   │   └── Amason.Infrastructure/
+│   ├── frontend/
+│   │   ├── erp-web/
+│   │   └── portal-clientes/
+│   └── mobile/
+│       └── app-repartidores/
+├── tests/
+├── database/
+├── infra/
+└── tools/</code></pre>
+<h2>Explora las carpetas</h2>
+<p>Elige una carpeta de la lista para ver para qué sirve:</p>
+<div class='carpetas'><details><summary>docs/</summary><p>Documentación del proyecto: entrevistas con el cliente, requisitos, diagramas de arquitectura, roles y permisos, diseños, manual de usuario y actas de Scrum.</p></details><details><summary>src/backend/Amason.Api</summary><p>Punto de entrada de la API. Contiene los controladores REST (Controllers), la comunicación en tiempo real (Hubs de SignalR), la seguridad con JWT y las tareas en segundo plano.</p></details><details><summary>src/backend/Amason.Application</summary><p>Casos de uso del negocio. Aquí están los servicios que usan los controladores y los DTO, que son los objetos que viajan entre la API y las aplicaciones.</p></details><details><summary>src/backend/Amason.Domain</summary><p>El corazón del modelo: las entidades (paquete, pedido, vehículo, usuario…) y los enumerados. No depende de ninguna otra capa.</p></details><details><summary>src/backend/Amason.Infrastructure</summary><p>Acceso a datos y servicios externos: el DbContext de Entity Framework Core con sus migraciones, las integraciones con Redsys, OSRM y VROOM, la gestión de documentos y el correo.</p></details><details><summary>src/frontend/erp-web</summary><p>El ERP web en Angular que usa la oficina. Dentro de <code>src/app</code> está dividido en core, features y layout.</p></details><details><summary>src/frontend/portal-clientes</summary><p>Portal web en Angular para que los clientes sigan sus envíos y consulten sus facturas.</p></details><details><summary>src/mobile/app-repartidores</summary><p>Aplicación Android para repartidores y almacén: ruta del día, escaneo de QR y confirmación de entregas.</p></details><details><summary>tests/</summary><p>Pruebas automáticas de la API y de la capa Application.</p></details><details><summary>database/</summary><p>Scripts SQL auxiliares y datos inventados (seed) para las demos.</p></details><details><summary>infra/</summary><p>Archivo docker-compose que levanta MariaDB, OSRM y VROOM en local.</p></details><details><summary>tools/simulador-flota</summary><p>Herramienta que simula el movimiento de las furgonetas y los desvíos de ruta para probar las alarmas.</p></details></div>
+<h2>Por dentro del ERP web</h2>
+<p>La aplicación Angular separa lo común (core), las pantallas de cada módulo (features) y la estructura visual que se repite en todas las páginas (layout):</p>
+<pre tabindex='0'><code>erp-web/src/app/
+├── app.routes.ts          ← rutas: una por módulo
+├── app.config.ts          ← configuración e interceptor
+├── core/
+│   ├── acceso/            ← permisos y guards
+│   ├── api/               ← ApiService e interceptor JWT
+│   ├── auth/              ← login, registro y sesión
+│   ├── menu/              ← opciones del menú lateral
+│   └── usuarios/          ← gestión de usuarios
+├── features/              ← una carpeta por módulo
+│   └── login/ clientes/ pedidos/ paquetes/ …
+└── layout/
+    ├── cabecera/          ← barra superior
+    ├── menu-lateral/      ← menú según el rol
+    ├── plantilla-empleado/
+    └── barra-repartidor/</code></pre>
+</main>
+<footer class="pie"><nav class="paginas" aria-label="Secciones"><a href='flujo.html'>← Anterior</a><a href='index.html'>Índice</a><a href='base-datos.html'>Siguiente →</a></nav><p>Manual amaSón · Versión 1.0 · diciembre de 2026 · Proyecto intermodular de Grado Superior</p></footer>
+<dialog id="visor" aria-label="Ampliar imagen"><button class="cerrar" type="button" aria-label="Cerrar">✕ Cerrar</button><img alt=""><p class="pie-visor"></p></dialog>
+<script src="../js/manual.js"></script></body></html>

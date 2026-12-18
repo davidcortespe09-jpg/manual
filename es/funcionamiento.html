@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Funcionamiento general · Manual amaSón</title>
+<link rel="stylesheet" href="../css/estilos.css"></head><body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera"><div class="barra">
+<a class="marca" href="index.html"><span class="logo">ama<b>S</b>ón</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav id="menu" class="menu" aria-label="Secciones"><ul><li><a href="index.html">Índice</a></li><li><a href='funcionamiento.html' aria-current="page">1. Funcionamiento general</a></li><li><a href='roles.html'>2. Roles y permisos</a></li><li><a href='modulos.html'>3. Módulos del ERP</a></li><li><a href='flujo.html'>4. Flujo del programa</a></li><li><a href='estructura.html'>5. Estructura de archivos</a></li><li><a href='base-datos.html'>6. Base de datos</a></li><li><a href='puesta-en-marcha.html'>7. Puesta en marcha</a></li><li><a href='acerca.html'>Acerca de</a></li></ul>
+<p class="idioma"><a href="../en/funcionamiento.html" hreflang="en" lang="en">ES | <span>EN</span></a></p></nav></div></header>
+<main id="contenido"><h1>1. Funcionamiento general</h1>
+<p>amaSón es una plataforma para una empresa de reparto y logística que además revende artículos a otras empresas. Sustituye al Excel, Google Drive, los correos personales y las llamadas por una sola aplicación.</p>
+<h2>Qué problema resuelve</h2>
+<p>La empresa tiene unos 50 empleados, entre 200 y 300 clientes al mes y 10 furgonetas. Antes se perdían paquetes, no sabían dónde estaban los vehículos y los documentos estaban desordenados. Lo más importante para el cliente es la documentación, la comunicación y que no se pierda ningún paquete.</p>
+<h2>Las partes del sistema</h2>
+<ul><li><strong>ERP web (Angular):</strong> lo usa la oficina para clientes, pedidos, artículos, documentos, flota y mensajes.</li><li><strong>Portal de clientes (Angular):</strong> seguimiento de envíos con el número de pedido.</li><li><strong>App de repartidores:</strong> ruta del día, escaneo de QR y confirmación de entrega.</li><li><strong>API (ASP.NET Core):</strong> la usan las tres anteriores. Tiene la lógica de negocio y la seguridad.</li></ul>
+<figure><a class='zoom' href='../img/arquitectura.png' title='Ampliar imagen'><img src='../img/arquitectura.png' alt='Diagrama de arquitectura: las tres aplicaciones hablan con la API y la API con la base de datos y los servicios externos.' loading='lazy'></a><figcaption>Diagrama de arquitectura: las tres aplicaciones hablan con la API y la API con la base de datos y los servicios externos.</figcaption></figure>
+<h2>La pantalla de inicio</h2>
+<p>Al entrar, cada usuario ve un resumen de su día: lo urgente, lo que requiere atención y datos informativos. A la izquierda está el menú lateral, agrupado por áreas: General, Logística, Gestión y Administración.</p>
+<figure><a class='zoom' href='../img/inicio-superadmin.jpg' title='Ampliar imagen'><img src='../img/inicio-superadmin.jpg' alt='Inicio del superadmin: tareas urgentes y pendientes del día' loading='lazy'></a><figcaption>Inicio del superadmin: tareas urgentes y pendientes del día</figcaption></figure>
+<h2>Qué hace la API</h2>
+<p>La API es el centro del sistema. Recibe las peticiones de las aplicaciones mediante controladores REST, comprueba quién es el usuario con un token JWT y qué rol tiene, envía avisos en tiempo real con SignalR (por ejemplo la posición de las furgonetas) y ejecuta tareas en segundo plano como el procesado del GPS o los cobros de fin de mes.</p>
+<h2>Tecnologías</h2>
+<ul><li>Backend: ASP.NET Core, Entity Framework Core, Pomelo y SignalR.</li><li>Base de datos: MariaDB 11.8.</li><li>Web: Angular.</li><li>Pagos: Redsys (entorno de pruebas).</li><li>Rutas y mapas: OSRM y VROOM.</li><li>Infraestructura local: Docker Compose.</li></ul>
+</main>
+<footer class="pie"><nav class="paginas" aria-label="Secciones"><a href='index.html'>← Anterior</a><a href='index.html'>Índice</a><a href='roles.html'>Siguiente →</a></nav><p>Manual amaSón · Versión 1.0 · diciembre de 2026 · Proyecto intermodular de Grado Superior</p></footer>
+<dialog id="visor" aria-label="Ampliar imagen"><button class="cerrar" type="button" aria-label="Cerrar">✕ Cerrar</button><img alt=""><p class="pie-visor"></p></dialog>
+<script src="../js/manual.js"></script></body></html>

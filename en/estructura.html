@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. File structure · amaSón manual</title>
+<link rel="stylesheet" href="../css/estilos.css"></head><body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cabecera"><div class="barra">
+<a class="marca" href="index.html"><span class="logo">ama<b>S</b>ón</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" class="menu" aria-label="Sections"><ul><li><a href="index.html">Contents</a></li><li><a href='funcionamiento.html'>1. General overview</a></li><li><a href='roles.html'>2. Roles and permissions</a></li><li><a href='modulos.html'>3. ERP modules</a></li><li><a href='flujo.html'>4. Program flow</a></li><li><a href='estructura.html' aria-current="page">5. File structure</a></li><li><a href='base-datos.html'>6. Database</a></li><li><a href='puesta-en-marcha.html'>7. Getting started</a></li><li><a href='acerca.html'>About</a></li></ul>
+<p class="idioma"><a href="../es/estructura.html" hreflang="es" lang="es">EN | <span>ES</span></a></p></nav></div></header>
+<main id="contenido"><h1>5. File structure</h1>
+<p>The repository is organised by applications. This is the main structure:</p>
+<pre tabindex='0'><code>amason/
+├── README.md
+├── .env.example      ← configuration template
+├── docs/             ← documentation
+├── src/
+│   ├── backend/
+│   │   ├── Amason.Api/
+│   │   ├── Amason.Application/
+│   │   ├── Amason.Domain/
+│   │   └── Amason.Infrastructure/
+│   ├── frontend/
+│   │   ├── erp-web/
+│   │   └── portal-clientes/
+│   └── mobile/
+│       └── app-repartidores/
+├── tests/
+├── database/
+├── infra/
+└── tools/</code></pre>
+<h2>Explore the folders</h2>
+<p>Choose a folder from the list to see what it is for:</p>
+<div class='carpetas'><details><summary>docs/</summary><p>Project documentation: interviews with the customer, requirements, architecture diagrams, roles and permissions, designs, user manual and Scrum minutes.</p></details><details><summary>src/backend/Amason.Api</summary><p>Entry point of the API. It contains the REST controllers (Controllers), the real-time communication (SignalR Hubs), the JWT security and the background tasks.</p></details><details><summary>src/backend/Amason.Application</summary><p>Business use cases. Here are the services used by the controllers and the DTOs, the objects that travel between the API and the applications.</p></details><details><summary>src/backend/Amason.Domain</summary><p>The heart of the model: the entities (parcel, order, vehicle, user…) and the enumerations. It does not depend on any other layer.</p></details><details><summary>src/backend/Amason.Infrastructure</summary><p>Data access and external services: the Entity Framework Core DbContext with its migrations, the integrations with Redsys, OSRM and VROOM, document management and e-mail.</p></details><details><summary>src/frontend/erp-web</summary><p>The Angular web ERP used by the office. Inside <code>src/app</code> it is divided into core, features and layout.</p></details><details><summary>src/frontend/portal-clientes</summary><p>Angular web portal for customers to follow their shipments and check their invoices.</p></details><details><summary>src/mobile/app-repartidores</summary><p>Android application for delivery drivers and the warehouse: route of the day, QR scanning and delivery confirmation.</p></details><details><summary>tests/</summary><p>Automated tests of the API and of the Application layer.</p></details><details><summary>database/</summary><p>Auxiliary SQL scripts and made-up data (seed) for the demos.</p></details><details><summary>infra/</summary><p>Docker-compose file that starts MariaDB, OSRM and VROOM locally.</p></details><details><summary>tools/simulador-flota</summary><p>Tool that simulates the movement of the vans and route deviations to test the alarms.</p></details></div>
+<h2>Inside the web ERP</h2>
+<p>The Angular application separates what is shared (core), the screens of each module (features) and the visual structure repeated on every page (layout):</p>
+<pre tabindex='0'><code>erp-web/src/app/
+├── app.routes.ts          ← routes: one per module
+├── app.config.ts          ← configuration and interceptor
+├── core/
+│   ├── acceso/            ← permissions and guards
+│   ├── api/               ← ApiService and JWT interceptor
+│   ├── auth/              ← login, sign-up and session
+│   ├── menu/              ← side menu options
+│   └── usuarios/          ← user management
+├── features/              ← one folder per module
+│   └── login/ clientes/ pedidos/ paquetes/ …
+└── layout/
+    ├── cabecera/          ← top bar
+    ├── menu-lateral/      ← menu according to the role
+    ├── plantilla-empleado/
+    └── barra-repartidor/</code></pre>
+</main>
+<footer class="pie"><nav class="paginas" aria-label="Sections"><a href='flujo.html'>← Previous</a><a href='index.html'>Contents</a><a href='base-datos.html'>Next →</a></nav><p>amaSón manual · Version 1.0 · December 2026 · Higher Vocational Training intermodular project</p></footer>
+<dialog id="visor" aria-label="Enlarge image"><button class="cerrar" type="button" aria-label="Close">✕ Close</button><img alt=""><p class="pie-visor"></p></dialog>
+<script src="../js/manual.js"></script></body></html>

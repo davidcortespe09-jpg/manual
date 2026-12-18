@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Program flow · amaSón manual</title>
+<link rel="stylesheet" href="../css/estilos.css"></head><body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cabecera"><div class="barra">
+<a class="marca" href="index.html"><span class="logo">ama<b>S</b>ón</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" class="menu" aria-label="Sections"><ul><li><a href="index.html">Contents</a></li><li><a href='funcionamiento.html'>1. General overview</a></li><li><a href='roles.html'>2. Roles and permissions</a></li><li><a href='modulos.html'>3. ERP modules</a></li><li><a href='flujo.html' aria-current="page">4. Program flow</a></li><li><a href='estructura.html'>5. File structure</a></li><li><a href='base-datos.html'>6. Database</a></li><li><a href='puesta-en-marcha.html'>7. Getting started</a></li><li><a href='acerca.html'>About</a></li></ul>
+<p class="idioma"><a href="../es/flujo.html" hreflang="es" lang="es">EN | <span>ES</span></a></p></nav></div></header>
+<main id="contenido"><h1>4. Program flow</h1>
+<p>This section follows a user&#x27;s path from opening the ERP until they see their data on screen.</p>
+<h2>1. Signing in</h2>
+<p>Everything starts on the login screen. The user types their e-mail and password. From the same screen a customer can track an order without registering, or a company can ask to sign up. The design adapts to computers and mobile phones.</p>
+<figure><a class='zoom' href='../img/login-pc.jpg' title='Enlarge image'><img src='../img/login-pc.jpg' alt='Login screen on the computer' loading='lazy'></a><figcaption>Login screen on the computer</figcaption></figure>
+<figure><a class='zoom' href='../img/login-movil.jpg' title='Enlarge image'><img src='../img/login-movil.jpg' alt='The same screen on the mobile phone' loading='lazy'></a><figcaption>The same screen on the mobile phone</figcaption></figure>
+<h2>2. Company sign-up</h2>
+<p>A company that is not yet a customer can sign up. Its account stays pending until someone from Management or Sales validates it in the Validate sign-ups module.</p>
+<figure><a class='zoom' href='../img/registro-empresa.jpg' title='Enlarge image'><img src='../img/registro-empresa.jpg' alt='Company sign-up form' loading='lazy'></a><figcaption>Company sign-up form</figcaption></figure>
+<h2>3. What happens inside</h2>
+<p>From the moment the user presses Sign in until they see a screen with data, the following happens:</p>
+<pre tabindex='0'><code>1. Login        → AuthService.login() sends POST /api/auth/login
+2. API          → AuthController checks the password
+                  and returns a JWT token
+3. Angular      → stores the token and the user in sessionStorage
+4. Router       → accesoGuard checks session, zone and permissions
+5. Screen       → the module&#x27;s service calls ApiService
+6. Interceptor  → adds Authorization: Bearer &lt;token&gt;
+7. API          → Controller → Application service
+8. Data         → Entity Framework Core + Pomelo → MariaDB
+9. Response     → JSON → the screen updates
+
+If the token expires (401) → signs out and returns to the login
+If the role is not allowed (403) → access denied page</code></pre>
+<h2>4. The company&#x27;s workflow</h2>
+<p>Besides the technical flow, the ERP follows the company&#x27;s real workflow, from the moment an order comes in until it is paid and delivered:</p>
+<pre tabindex='0'><code>Order → Delivery note (one per order) → Invoice (can group several delivery notes)
+
+Parcel with QR → Assign to van → Optimised route
+      → Delivery (ID number and signature, or PIN if the amount is high)
+
+Return = a new shipment with its own QR</code></pre>
+</main>
+<footer class="pie"><nav class="paginas" aria-label="Sections"><a href='modulos.html'>← Previous</a><a href='index.html'>Contents</a><a href='estructura.html'>Next →</a></nav><p>amaSón manual · Version 1.0 · December 2026 · Higher Vocational Training intermodular project</p></footer>
+<dialog id="visor" aria-label="Enlarge image"><button class="cerrar" type="button" aria-label="Close">✕ Close</button><img alt=""><p class="pie-visor"></p></dialog>
+<script src="../js/manual.js"></script></body></html>

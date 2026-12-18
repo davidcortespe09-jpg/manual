@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Puesta en marcha · Manual amaSón</title>
+<link rel="stylesheet" href="../css/estilos.css"></head><body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera"><div class="barra">
+<a class="marca" href="index.html"><span class="logo">ama<b>S</b>ón</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav id="menu" class="menu" aria-label="Secciones"><ul><li><a href="index.html">Índice</a></li><li><a href='funcionamiento.html'>1. Funcionamiento general</a></li><li><a href='roles.html'>2. Roles y permisos</a></li><li><a href='modulos.html'>3. Módulos del ERP</a></li><li><a href='flujo.html'>4. Flujo del programa</a></li><li><a href='estructura.html'>5. Estructura de archivos</a></li><li><a href='base-datos.html'>6. Base de datos</a></li><li><a href='puesta-en-marcha.html' aria-current="page">7. Puesta en marcha</a></li><li><a href='acerca.html'>Acerca de</a></li></ul>
+<p class="idioma"><a href="../en/puesta-en-marcha.html" hreflang="en" lang="en">ES | <span>EN</span></a></p></nav></div></header>
+<main id="contenido"><h1>7. Puesta en marcha</h1>
+<p>Pasos para arrancar todo el sistema en un ordenador de desarrollo.</p>
+<h2>Requisitos</h2>
+<p>.NET SDK, Node.js con Angular CLI, Docker y MySQL Workbench 8 para consultar la base de datos.</p>
+<h2>Pasos</h2>
+<pre tabindex='0'><code># 1. Copiar la plantilla de configuración
+cp .env.example .env
+
+# 2. Levantar MariaDB, OSRM y VROOM
+docker compose -f infra/docker-compose.yml up -d
+
+# 3. Arrancar la API
+dotnet run --project src/backend/Amason.Api
+
+# 4. Arrancar el ERP web
+cd src/frontend/erp-web
+npm install
+npm start</code></pre>
+<h2>Seguridad</h2>
+<p>Al repositorio no se suben contraseñas, claves de Redsys, secretos JWT ni cadenas de conexión. Cada uno los guarda en su archivo <code>.env</code> local, en <code>dotnet user-secrets</code> o en variables de entorno.</p>
+<h2>Forma de trabajo con Git</h2>
+<p>Trabajamos con Scrum. La rama <code>main</code> tiene la versión estable que se enseña al cliente y <code>dev</code> la del sprint. Cada tarea va en una rama <code>feature/…</code> y entra en <code>dev</code> con un Pull Request que revisa otro compañero. Los commits siguen Conventional Commits, por ejemplo <code>feat: añadir listado de clientes</code>.</p>
+</main>
+<footer class="pie"><nav class="paginas" aria-label="Secciones"><a href='base-datos.html'>← Anterior</a><a href='index.html'>Índice</a><a href='acerca.html'>Siguiente →</a></nav><p>Manual amaSón · Versión 1.0 · diciembre de 2026 · Proyecto intermodular de Grado Superior</p></footer>
+<dialog id="visor" aria-label="Ampliar imagen"><button class="cerrar" type="button" aria-label="Cerrar">✕ Cerrar</button><img alt=""><p class="pie-visor"></p></dialog>
+<script src="../js/manual.js"></script></body></html>

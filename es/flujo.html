@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Flujo del programa · Manual amaSón</title>
+<link rel="stylesheet" href="../css/estilos.css"></head><body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera"><div class="barra">
+<a class="marca" href="index.html"><span class="logo">ama<b>S</b>ón</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav id="menu" class="menu" aria-label="Secciones"><ul><li><a href="index.html">Índice</a></li><li><a href='funcionamiento.html'>1. Funcionamiento general</a></li><li><a href='roles.html'>2. Roles y permisos</a></li><li><a href='modulos.html'>3. Módulos del ERP</a></li><li><a href='flujo.html' aria-current="page">4. Flujo del programa</a></li><li><a href='estructura.html'>5. Estructura de archivos</a></li><li><a href='base-datos.html'>6. Base de datos</a></li><li><a href='puesta-en-marcha.html'>7. Puesta en marcha</a></li><li><a href='acerca.html'>Acerca de</a></li></ul>
+<p class="idioma"><a href="../en/flujo.html" hreflang="en" lang="en">ES | <span>EN</span></a></p></nav></div></header>
+<main id="contenido"><h1>4. Flujo del programa</h1>
+<p>Esta sección sigue el camino de un usuario desde que abre el ERP hasta que ve sus datos en pantalla.</p>
+<h2>1. Inicio de sesión</h2>
+<p>Todo empieza en la pantalla de login. El usuario escribe su correo y su contraseña. Desde la misma pantalla un cliente puede consultar un pedido sin registrarse, o una empresa puede pedir el alta. El diseño se adapta al ordenador y al móvil.</p>
+<figure><a class='zoom' href='../img/login-pc.jpg' title='Ampliar imagen'><img src='../img/login-pc.jpg' alt='Pantalla de inicio de sesión en el ordenador' loading='lazy'></a><figcaption>Pantalla de inicio de sesión en el ordenador</figcaption></figure>
+<figure><a class='zoom' href='../img/login-movil.jpg' title='Ampliar imagen'><img src='../img/login-movil.jpg' alt='La misma pantalla en el móvil' loading='lazy'></a><figcaption>La misma pantalla en el móvil</figcaption></figure>
+<h2>2. Registro de empresas</h2>
+<p>Una empresa que todavía no es cliente puede registrarse. Su cuenta queda pendiente hasta que alguien de Gestión o Ventas la valida en el módulo Validar altas.</p>
+<figure><a class='zoom' href='../img/registro-empresa.jpg' title='Ampliar imagen'><img src='../img/registro-empresa.jpg' alt='Formulario de registro de una empresa' loading='lazy'></a><figcaption>Formulario de registro de una empresa</figcaption></figure>
+<h2>3. Qué pasa por dentro</h2>
+<p>Desde que el usuario pulsa Entrar hasta que ve una pantalla con datos ocurre lo siguiente:</p>
+<pre tabindex='0'><code>1. Login        → AuthService.login() envía POST /api/auth/login
+2. API          → AuthController comprueba la contraseña
+                  y devuelve un token JWT
+3. Angular      → guarda el token y el usuario en sessionStorage
+4. Router       → accesoGuard mira sesión, zona y permisos
+5. Pantalla     → el servicio del módulo llama a ApiService
+6. Interceptor  → añade Authorization: Bearer &lt;token&gt;
+7. API          → Controller → servicio de Application
+8. Datos        → Entity Framework Core + Pomelo → MariaDB
+9. Respuesta    → JSON → la pantalla se actualiza
+
+Si el token caduca (401) → cierra la sesión y vuelve al login
+Si el rol no puede (403) → página de acceso denegado</code></pre>
+<h2>4. Flujo de trabajo de la empresa</h2>
+<p>Además del flujo técnico, el ERP sigue el flujo de trabajo real de la empresa, desde que entra un pedido hasta que se cobra y se entrega:</p>
+<pre tabindex='0'><code>Pedido → Albarán (uno por pedido) → Factura (puede agrupar varios albaranes)
+
+Paquete con QR → Asignar a furgoneta → Ruta optimizada
+      → Entrega (DNI y firma, o PIN si el importe es alto)
+
+Devolución = un envío nuevo con su propio QR</code></pre>
+</main>
+<footer class="pie"><nav class="paginas" aria-label="Secciones"><a href='modulos.html'>← Anterior</a><a href='index.html'>Índice</a><a href='estructura.html'>Siguiente →</a></nav><p>Manual amaSón · Versión 1.0 · diciembre de 2026 · Proyecto intermodular de Grado Superior</p></footer>
+<dialog id="visor" aria-label="Ampliar imagen"><button class="cerrar" type="button" aria-label="Cerrar">✕ Cerrar</button><img alt=""><p class="pie-visor"></p></dialog>
+<script src="../js/manual.js"></script></body></html>

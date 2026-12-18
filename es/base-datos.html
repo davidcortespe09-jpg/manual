@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Base de datos · Manual amaSón</title>
+<link rel="stylesheet" href="../css/estilos.css"></head><body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera"><div class="barra">
+<a class="marca" href="index.html"><span class="logo">ama<b>S</b>ón</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav id="menu" class="menu" aria-label="Secciones"><ul><li><a href="index.html">Índice</a></li><li><a href='funcionamiento.html'>1. Funcionamiento general</a></li><li><a href='roles.html'>2. Roles y permisos</a></li><li><a href='modulos.html'>3. Módulos del ERP</a></li><li><a href='flujo.html'>4. Flujo del programa</a></li><li><a href='estructura.html'>5. Estructura de archivos</a></li><li><a href='base-datos.html' aria-current="page">6. Base de datos</a></li><li><a href='puesta-en-marcha.html'>7. Puesta en marcha</a></li><li><a href='acerca.html'>Acerca de</a></li></ul>
+<p class="idioma"><a href="../en/base-datos.html" hreflang="en" lang="en">ES | <span>EN</span></a></p></nav></div></header>
+<main id="contenido"><h1>6. Base de datos</h1>
+<p>Los datos se guardan en MariaDB 11.8. Para consultarlos durante el desarrollo usamos MySQL Workbench 8.</p>
+<h2>Cómo accede la API a los datos</h2>
+<p>La API no escribe SQL a mano en cada pantalla. Usa Entity Framework Core con el proveedor Pomelo: cada tabla es una clase C# (una entidad) y el DbContext traduce las consultas a SQL. Aunque el paquete se llama <code>Pomelo.EntityFrameworkCore.MySql</code>, sirve para MariaDB si se indica la versión del servidor.</p>
+<h2>Entidades principales</h2>
+<div class='tabla'><table><thead><tr><th scope='col'>Entidad</th><th scope='col'>Qué guarda</th></tr></thead><tbody><tr><th scope='row'>Usuario y Seguridad</th><td>Cuentas, roles y datos de acceso.</td></tr><tr><th scope='row'>Personas</th><td>Clientes, proveedores y empleados.</td></tr><tr><th scope='row'>Articulo</th><td>Catálogo de productos y stock.</td></tr><tr><th scope='row'>LineaPedido y EstadosPedido</th><td>Pedidos, sus líneas y los estados por los que pasan.</td></tr><tr><th scope='row'>Envios</th><td>Paquetes, envíos y su recorrido.</td></tr><tr><th scope='row'>Vehiculo y Zonas</th><td>Flota de furgonetas y zonas de reparto.</td></tr><tr><th scope='row'>Devoluciones</th><td>Solicitudes de devolución y su estado.</td></tr><tr><th scope='row'>Documentos, Mensajes y Correo</th><td>Albaranes, facturas, archivos y mensajería interna.</td></tr></tbody></table></div>
+<h2>Migraciones</h2>
+<p>Los cambios en la estructura de la base de datos se hacen con migraciones de Entity Framework Core, guardadas en <code>Amason.Infrastructure/Persistence/Migrations</code>. Así todo el equipo tiene las mismas tablas sin pasarse scripts a mano.</p>
+<h2>Datos de prueba</h2>
+<p>El cliente no quiere migrar sus datos antiguos, así que las demos usan datos inventados de la carpeta <code>database/seed</code>. Mientras se desarrolla, la base de datos compartida de clase no se toca: las pruebas se hacen con datos en memoria.</p>
+</main>
+<footer class="pie"><nav class="paginas" aria-label="Secciones"><a href='estructura.html'>← Anterior</a><a href='index.html'>Índice</a><a href='puesta-en-marcha.html'>Siguiente →</a></nav><p>Manual amaSón · Versión 1.0 · diciembre de 2026 · Proyecto intermodular de Grado Superior</p></footer>
+<dialog id="visor" aria-label="Ampliar imagen"><button class="cerrar" type="button" aria-label="Cerrar">✕ Cerrar</button><img alt=""><p class="pie-visor"></p></dialog>
+<script src="../js/manual.js"></script></body></html>

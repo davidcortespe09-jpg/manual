@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. General overview · amaSón manual</title>
+<link rel="stylesheet" href="../css/estilos.css"></head><body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cabecera"><div class="barra">
+<a class="marca" href="index.html"><span class="logo">ama<b>S</b>ón</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" class="menu" aria-label="Sections"><ul><li><a href="index.html">Contents</a></li><li><a href='funcionamiento.html' aria-current="page">1. General overview</a></li><li><a href='roles.html'>2. Roles and permissions</a></li><li><a href='modulos.html'>3. ERP modules</a></li><li><a href='flujo.html'>4. Program flow</a></li><li><a href='estructura.html'>5. File structure</a></li><li><a href='base-datos.html'>6. Database</a></li><li><a href='puesta-en-marcha.html'>7. Getting started</a></li><li><a href='acerca.html'>About</a></li></ul>
+<p class="idioma"><a href="../es/funcionamiento.html" hreflang="es" lang="es">EN | <span>ES</span></a></p></nav></div></header>
+<main id="contenido"><h1>1. General overview</h1>
+<p>amaSón is a platform for a delivery and logistics company that also resells goods to other companies. It replaces Excel, Google Drive, personal e-mails and phone calls with a single application.</p>
+<h2>The problem it solves</h2>
+<p>The company has about 50 employees, between 200 and 300 customers a month and 10 vans. Before, parcels were lost, nobody knew where the vehicles were and documents were messy. What matters most to the customer is documentation, communication and that no parcel gets lost.</p>
+<h2>The parts of the system</h2>
+<ul><li><strong>Web ERP (Angular):</strong> used by the office for customers, orders, items, documents, fleet and messages.</li><li><strong>Customer portal (Angular):</strong> shipment tracking with the order number.</li><li><strong>Delivery drivers&#x27; app:</strong> route of the day, QR scanning and delivery confirmation.</li><li><strong>API (ASP.NET Core):</strong> used by the three above. It holds the business logic and the security.</li></ul>
+<figure><a class='zoom' href='../img/arquitectura.png' title='Enlarge image'><img src='../img/arquitectura.png' alt='Architecture diagram: the three applications talk to the API, and the API talks to the database and the external services.' loading='lazy'></a><figcaption>Architecture diagram: the three applications talk to the API, and the API talks to the database and the external services.</figcaption></figure>
+<h2>The home screen</h2>
+<p>When signing in, each user sees a summary of their day: what is urgent, what needs attention and information. On the left is the side menu, grouped by areas: General, Logistics, Management and Administration.</p>
+<figure><a class='zoom' href='../img/inicio-superadmin.jpg' title='Enlarge image'><img src='../img/inicio-superadmin.jpg' alt='Superadmin home: urgent and pending tasks of the day' loading='lazy'></a><figcaption>Superadmin home: urgent and pending tasks of the day</figcaption></figure>
+<h2>What the API does</h2>
+<p>The API is the centre of the system. It receives requests from the applications through REST controllers, checks who the user is with a JWT token and which role they have, sends real-time notices with SignalR (for example the position of the vans) and runs background tasks such as GPS processing or the end-of-month payments.</p>
+<h2>Technologies</h2>
+<ul><li>Backend: ASP.NET Core, Entity Framework Core, Pomelo and SignalR.</li><li>Database: MariaDB 11.8.</li><li>Web: Angular.</li><li>Payments: Redsys (test environment).</li><li>Routes and maps: OSRM and VROOM.</li><li>Local infrastructure: Docker Compose.</li></ul>
+</main>
+<footer class="pie"><nav class="paginas" aria-label="Sections"><a href='index.html'>← Previous</a><a href='index.html'>Contents</a><a href='roles.html'>Next →</a></nav><p>amaSón manual · Version 1.0 · December 2026 · Higher Vocational Training intermodular project</p></footer>
+<dialog id="visor" aria-label="Enlarge image"><button class="cerrar" type="button" aria-label="Close">✕ Close</button><img alt=""><p class="pie-visor"></p></dialog>
+<script src="../js/manual.js"></script></body></html>
